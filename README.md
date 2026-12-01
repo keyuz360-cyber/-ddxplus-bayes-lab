@@ -35,6 +35,12 @@ python3 experiment.py --case 156 --hide E_123 --hide E_201 --reverse
 python3 evaluate_raw.py /path/to/ddxplus-raw
 ```
 
+推导报告所用的原始测试病例，记录号从 1 开始，表头除外：
+
+```bash
+python3 evaluate_raw.py /path/to/ddxplus-raw --case-row 5663
+```
+
 脚本扫描两个 CSV，保留相同五类疾病的全部记录，读取同样的 16 项二值证据，并按原训练与测试划分重新估计模型和评估。相同类别与证据组合按出现次数计权。原始 CSV 由运行者提供，[raw-results.json](raw-results.json) 记录本次运行的汇总结果。
 
 | 测试条件 | 正确数 | 准确率 |
