@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呼吸道疾病推理实验</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/">知识表达与推理 <span>／ 课程实验</span></a>
+<nav><a href="#evidence">病例证据</a><a href="#evaluation">留出集评估</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div><p class="caption">DDXPlus · 贝叶斯网络</p><h1>呼吸道疾病推理实验</h1>
+<p class="intro">更改一项证据，查看五种疾病的后验与变量消元过程。</p></div>
+<div class="stats"><div><strong>$train_count</strong><span>训练病例</span></div><div><strong>$test_count</strong><span>留出病例</span></div><div><strong>17</strong><span>网络节点</span></div></div>
+</section>
+<form class="case-bar card" action="/" method="get">
+<label for="case">测试病例编号</label>
+<div class="case-input"><span>test-</span><input id="case" name="case" aria-label="测试集行号" type="number" min="0" max="$max_case" value="$case_index" required></div>
+<button class="secondary">载入病例</button>
+<span class="case-meta">$case_meta</span>
+</form>
+<section class="layout">
+<form class="card panel" id="evidence" action="/" method="get">
+<input type="hidden" name="case" value="$case_index">
+<div class="section-head"><div><h2>病例证据</h2><p>“否”固定取值为 0。“未知”保留两种可能。</p></div><span class="pill">$observed / 16 已观测</span></div>
+<div class="evidence-grid">$controls</div>
+<div class="actions">
+<button name="action" value="infer">更新后验</button>
+<button class="secondary" name="action" value="hide">隐藏 COPD 史</button>
+<button class="text-button" name="action" value="clear">全部设为未知</button>
+</div>
+</form>
+<section class="card panel result" aria-labelledby="result-title">
+<div class="section-head"><div><h2 id="result-title">疾病后验分布</h2><p>刻度线标出训练先验 $prior。</p></div><span class="pill">α = 1</span></div>
+<div class="posterior">$posterior</div>
+<div class="result-note"><span>概率最高</span><strong>$prediction</strong><span>原始病例标签</span><strong>$gold</strong></div>
+</section>
+</section>
+<section class="card panel trace" aria-labelledby="trace-title">
+<div class="section-head"><div><h2 id="trace-title">变量消元记录</h2><p>$trace_text</p></div><span class="pill">$hidden 隐藏变量</span></div>
+$trace
+</section>
+<section class="card panel evaluation" id="evaluation">
+<div class="section-head"><div><h2>留出集评估</h2><p>使用同一已训练模型比较两种观测条件。</p></div><span class="pill">$test_count 例</span></div>
+<div class="metrics">$metrics</div>
+<div class="table-scroll">$matrix</div>
+<p class="matrix-note">混淆矩阵使用完整证据。行是真实标签，列是预测类别。</p>
+</section>
+<footer>病例来自 DDXPlus 合成教学子集。结果仅用于课程实验。<a href="https://relumeow.top/AIIntroduceCourse/ch4-kr/tutorial.html#data">课程数据来源 ↗</a></footer>
+</main>
+</body>
+</html>
